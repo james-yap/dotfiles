@@ -1,14 +1,3 @@
-# ranger-cd
-function fm
-    set tempfile /tmp/chosendir
-    ranger --choosedir=$tempfile (pwd)
-
-    if test -f $tempfile
-        if [ (cat $tempfile) != (pwd) ]
-            # cd (cat $tempfile)
-            z (cat $tempfile) # assuming "zoxide" is installed
-        end
-    end
-
-    rm -f $tempfile
+function fm --description 'Open Rex file browser in the current directory'
+    rex block new --split=left --ratio 30 com.superlogical.fs.browser (jq -cn --arg dir "$PWD" '{working_dir: $dir}')
 end
